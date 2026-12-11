@@ -27,6 +27,9 @@ vim.pack.add({
   gh("nvim-lua/plenary.nvim"),
   gh("nvim-telescope/telescope.nvim"),
 
+  -- notes (Obsidian vault); community fork, latest release
+  { src = gh("obsidian-nvim/obsidian.nvim"), version = vim.version.range("*") },
+
   -- git (gitsigns replaces signify, git-blame and git-messenger)
   gh("tpope/vim-fugitive"),
   gh("lewis6991/gitsigns.nvim"),
@@ -59,7 +62,26 @@ require("nvim-tree").setup({
 })
 
 require("telescope").setup({})
+
 require("gitsigns").setup({})
+
+-- obsidian.nvim: only active inside the vault. Link completion comes from its
+-- in-process LSP (obsidian-ls), picked up by the LspAttach autocmd in lsp.lua
+require("obsidian").setup({
+  legacy_commands = false, -- new :Obsidian <subcommand> syntax; option goes away in 4.0
+  workspaces = {
+    { name = "vault", path = "~/my-vault" },
+  },
+  picker = { name = "telescope.nvim" },
+  -- don't add id/aliases/tags frontmatter to notes on save
+  frontmatter = { enabled = false },
+})
+
+-- obsidian.nvim's UI (link and checkbox rendering) needs conceal; only in the vault
+vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
+  pattern = vim.fn.expand("~/my-vault") .. "/*.md",
+  callback = function() vim.opt_local.conceallevel = 2 end,
+})
 
 -- tree-sitter: parsers are installed once (async) and then reused
 local parsers = {
