@@ -29,6 +29,9 @@ vim.pack.add({
 
   -- notes (Obsidian vault); community fork, latest release
   { src = gh("obsidian-nvim/obsidian.nvim"), version = vim.version.range("*") },
+  -- renders markdown in the buffer (tables, headings, callouts, checkboxes);
+  -- when it is installed obsidian.nvim turns its own UI off
+  gh("MeanderingProgrammer/render-markdown.nvim"),
 
   -- git (gitsigns replaces signify, git-blame and git-messenger)
   gh("tpope/vim-fugitive"),
@@ -63,6 +66,12 @@ require("nvim-tree").setup({
 
 require("telescope").setup({})
 
+-- render-markdown: the line under the cursor shows the raw text for editing
+require("render-markdown").setup({
+  file_types = { "markdown" },
+  completions = { lsp = { enabled = true } }, -- callout/checkbox completion
+  latex = { enabled = false },                -- no math in the notes
+})
 require("gitsigns").setup({})
 
 -- obsidian.nvim: only active inside the vault. Link completion comes from its
@@ -75,12 +84,20 @@ require("obsidian").setup({
   picker = { name = "telescope.nvim" },
   -- don't add id/aliases/tags frontmatter to notes on save
   frontmatter = { enabled = false },
+  -- render-markdown.nvim draws the notes
+  ui = { enable = false },
 })
 
--- obsidian.nvim's UI (link and checkbox rendering) needs conceal; only in the vault
+-- vault notes: conceal for links, and wrapped lines for prose
 vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
   pattern = vim.fn.expand("~/my-vault") .. "/*.md",
-  callback = function() vim.opt_local.conceallevel = 2 end,
+  callback = function()
+    vim.opt_local.conceallevel = 2
+    -- prose: wrap long lines at word boundaries, keeping list indentation
+    vim.opt_local.wrap = true
+    vim.opt_local.linebreak = true
+    vim.opt_local.breakindent = true
+  end,
 })
 
 -- tree-sitter: parsers are installed once (async) and then reused
