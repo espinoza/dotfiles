@@ -37,13 +37,13 @@ download() {
 }
 
 
-# Debian packages: font, terminal, search (ripgrep, fzf, fd), and a C compiler
-# for tree-sitter parsers
+# Debian packages: font, terminal, search (ripgrep, fzf, fd), PDF viewer
+# (zathura), and a C compiler for tree-sitter parsers
 
 echo "Installing Debian packages..."
 sudo apt-get update -qq
 sudo apt-get install -y -qq fonts-jetbrains-mono alacritty ripgrep fzf fd-find build-essential \
-	git curl xz-utils fontconfig
+	zathura zathura-pdf-poppler git curl xz-utils fontconfig
 
 
 # Neovim (Debian's is 0.10; the config needs 0.12 for vim.pack)

@@ -63,6 +63,10 @@ if command -v gsettings >/dev/null && systemctl --user show-environment >/dev/nu
 		"$DOTFILES/.config/systemd/user/theme-follow-gnome.service"
 	systemctl --user daemon-reload
 	systemctl --user enable --now theme-follow-gnome.service
+
+	echo "Setting GNOME's monospace font and PDF viewer..."
+	gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrains Mono 11'
+	xdg-mime default org.pwmt.zathura-pdf-poppler.desktop application/pdf
 fi
 
 echo "Ready."
