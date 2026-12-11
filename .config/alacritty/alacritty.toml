@@ -24,7 +24,7 @@ style = "Regular"
 
 [font.bold]
 family = "JetBrains Mono"
-style = "ExtraBold"
+style = "Bold"
 
 [general]
 # theme.toml is a copy of the Macchiato or Latte file, written by bin/theme
