@@ -33,6 +33,12 @@ link "$HOME/.config/alacritty" "$DOTFILES/.config/alacritty"
 [ -f "$DOTFILES/.config/alacritty/theme.toml" ] || \
 	cp "$DOTFILES/.config/alacritty/catppuccin_macchiato.toml" "$DOTFILES/.config/alacritty/theme.toml"
 
+echo "Installing Zathura config..."
+link "$HOME/.config/zathura" "$DOTFILES/.config/zathura"
+# Start dark; bin/theme switches it later
+[ -f "$DOTFILES/.config/zathura/catppuccin" ] || \
+	cp "$DOTFILES/.config/zathura/catppuccin-macchiato" "$DOTFILES/.config/zathura/catppuccin"
+
 echo "Installing IdeaVim config (JetBrains IDEs)..."
 link "$HOME/.config/ideavim" "$DOTFILES/.config/ideavim"
 

@@ -1,2 +1,4 @@
 # Current Alacritty theme, written by bin/theme
 .config/alacritty/theme.toml
+# Current Zathura colors, written by bin/theme
+.config/zathura/catppuccin

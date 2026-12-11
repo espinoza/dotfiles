@@ -1,0 +1,10 @@
+# Zathura: minimal, keyboard-driven PDF viewer
+
+# colors: "catppuccin" is a copy of catppuccin-latte or catppuccin-macchiato,
+# written by ~/.local/bin/theme (Ctrl+r inverts the page colors)
+include catppuccin
+
+set font "JetBrains Mono 11"
+set selection-clipboard clipboard   # selected text goes to Ctrl+v, not only middle click
+set adjust-open "width"             # fit page width when a document opens
+set recolor-keephue true            # keep image colors recognizable when recolored
