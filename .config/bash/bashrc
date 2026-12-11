@@ -1,0 +1,31 @@
+# Personal shell settings, sourced at the end of ~/.bashrc (makedotfiles
+# adds that line). Debian's own ~/.bashrc stays as the base.
+
+# History: large, written after every command and read back at every prompt,
+# so Zellij panes share it and a killed session loses nothing.
+# Debian's HISTSIZE/HISTFILESIZE lines are commented out by makedotfiles:
+# assigning HISTFILESIZE=2000 there would truncate the file on every start.
+HISTSIZE=100000
+HISTFILESIZE=100000
+HISTCONTROL=ignoreboth      # skip duplicates in a row and lines starting with a space
+HISTTIMEFORMAT='%F %T  '    # `history` shows when each command ran
+shopt -s histappend
+PROMPT_COMMAND="history -a; history -n${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+
+# fzf: Ctrl+R history, Ctrl+T paste a file path, Alt+C cd into a folder.
+# fd (fdfind on Debian) lists files faster and skips what .gitignore ignores.
+if command -v fzf >/dev/null; then
+	if command -v fdfind >/dev/null; then
+		export FZF_DEFAULT_COMMAND='fdfind --type f --hidden --exclude .git'
+		export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+		export FZF_ALT_C_COMMAND='fdfind --type d --hidden --exclude .git'
+	fi
+	eval "$(fzf --bash)"
+fi
+
+# Neovim: skip its startup wait for the terminal background color. Zellij
+# 0.44.2 answered after Neovim's 100 ms wait, which showed E1568, and the
+# config sets 'background' from bin/theme's theme.toml anyway. With
+# COLORTERM=truecolor (set by Alacritty) this is the only query it skips.
+# Possibly unneeded since Zellij 0.44.3; drop it if E1568 doesn't come back.
+export NVIM_NOTTYFAST=1

@@ -42,6 +42,14 @@ link "$HOME/.config/zathura" "$DOTFILES/.config/zathura"
 echo "Installing IdeaVim config (JetBrains IDEs)..."
 link "$HOME/.config/ideavim" "$DOTFILES/.config/ideavim"
 
+echo "Installing Bash settings..."
+link "$HOME/.config/bash" "$DOTFILES/.config/bash"
+# Debian's ~/.bashrc sets a short history; the repo's bashrc sets a long one
+sed -i -E 's/^(HISTSIZE=1000|HISTFILESIZE=2000)$/# \1  (set in ~\/.config\/bash\/bashrc)/' "$HOME/.bashrc"
+BASHRC_LINE='[ -f "$HOME/.config/bash/bashrc" ] && . "$HOME/.config/bash/bashrc"'
+grep -qxF "$BASHRC_LINE" "$HOME/.bashrc" || \
+	printf '\n# Dotfiles shell settings\n%s\n' "$BASHRC_LINE" >> "$HOME/.bashrc"
+
 echo "Installing scripts..."
 mkdir -p "$HOME/.local/bin"
 link "$HOME/.local/bin/theme" "$DOTFILES/bin/theme"
